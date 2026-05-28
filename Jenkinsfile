@@ -34,8 +34,7 @@ pipeline {
     stage('Docker Container Run') {
       steps {
         sh '''
-            docker run -d -p ${PORT}:${PORT}
-            --name $CONTAINER_NAME $IMAGE_NAME
+            docker run -d -p ${PORT}:${PORT} --name $CONTAINER_NAME $IMAGE_NAME
         '''
       }
     }
