@@ -1,98 +1,38 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🚀 Automated CI/CD Pipeline for NestJS (Jenkins, Docker, AWS EC2)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A fully automated Continuous Integration and Continuous Deployment (CI/CD) pipeline for a Node.js/NestJS backend application. This project demonstrates modern DevOps practices by automatically testing, containerizing, and deploying code changes to an AWS EC2 instance using Jenkins and Docker.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🏗️ Architecture & Workflow
 
-## Description
+1. **Code Commit:** Developer pushes code to the `main` branch of this GitHub repository.
+2. **Trigger:** A GitHub Webhook detects the push and instantly triggers the Jenkins pipeline.
+3. **Continuous Integration (CI):** Jenkins pulls the latest code and uses Docker to build a new container image of the NestJS application.
+4. **Continuous Deployment (CD):** Jenkins automatically stops and removes the legacy container, then spins up the new Docker container on the AWS EC2 instance, mapping the application to port `3000`.
+5. **Notification:** Upon a successful deployment, Jenkins utilizes the `emailext` plugin via SMTP to send an automated success email to the administrator.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🛠️ Tech Stack
 
-## Project setup
+* **Application Framework:** NestJS (Node.js)
+* **CI/CD Server:** Jenkins (Declarative Pipeline)
+* **Containerization:** Docker
+* **Cloud Infrastructure:** AWS EC2 (Ubuntu AMI)
+* **Version Control:** Git & GitHub
+* **Notifications:** Jenkins Email Extension Plugin (SMTP)
 
-```bash
-$ npm install
-```
+## 📋 Prerequisites
 
-## Compile and run the project
+To replicate this environment, you will need:
+* An **AWS EC2 Instance** (Ubuntu) with ports `8080` (Jenkins) and `3000` (Application) open in the inbound security rules.
+* **Java Development Kit (JDK 21)** installed on the EC2 instance (required for Jenkins).
+* **Jenkins** installed and configured.
+* **Docker** installed and added to the `jenkins` user group to allow pipeline execution without `sudo`.
 
-```bash
-# development
-$ npm run start
+## ⚙️ Pipeline Stages (Jenkinsfile)
 
-# watch mode
-$ npm run start:dev
+The `Jenkinsfile` in this repository dictates the automated workflow using the following stages:
 
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+1. **Checkout SCM:** Clones the latest revision from the GitHub repository.
+2. **Build Docker Image:** Executes `docker build` using the provided `Dockerfile` (built on a `node:18-alpine` base image).
+3. **Stop & Remove Previous Container:** Prevents port conflicts by stopping and tearing down the currently running application container.
+4. **Docker Container Run:** Deploys the freshly built image in detached mode (`-d`) and binds it to host port `3000`.
+5. **Send Email Notification:** Triggers an SMTP email to notify the team that the new version is live and healthy.
